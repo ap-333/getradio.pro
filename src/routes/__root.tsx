@@ -5,14 +5,16 @@ import {
   createRootRouteWithContext,
   useRouter,
   HeadContent,
+  Scripts,
 } from "@tanstack/react-router";
+import type { ReactNode } from "react";
 
-import { Header } from "@/components/layout/Header";
-import { Footer } from "@/components/layout/Footer";
+import appCss from "../styles.css?url";
+import { SiteFooter, SiteHeader } from "../components/site";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-[70svh] items-center justify-center bg-background px-4 pt-32">
+    <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-7xl font-bold text-foreground">404</h1>
         <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
@@ -37,7 +39,7 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   const router = useRouter();
 
   return (
-    <div className="flex min-h-[70svh] items-center justify-center bg-background px-4 pt-32">
+    <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-xl font-semibold tracking-tight text-foreground">
           This page didn't load
@@ -55,12 +57,12 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
           >
             Try again
           </button>
-          <Link
-            to="/"
+          <a
+            href="/"
             className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
           >
             Go home
-          </Link>
+          </a>
         </div>
       </div>
     </div>
@@ -70,45 +72,52 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
     meta: [
-      { title: "Get Radio Pro - In-Car Satellite Radio Subscriptions" },
-      {
-        name: "description",
-        content:
-          "Premium satellite radio subscriptions for vehicle owners. Instant activation, renewals & full-channel access with your factory radio.",
-      },
-      { property: "og:title", content: "Get Radio Pro" },
-      {
-        property: "og:description",
-        content:
-          "Activate premium satellite radio in your car in minutes. 150+ channels, no new hardware, live support.",
-      },
+      { charSet: "utf-8" },
+      { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { title: "Get Radio Pro | Premium In-Car Satellite Radio & Audio" },
+      { name: "description", content: "Get Radio Pro offers professional satellite radio setup, car audio upgrades and sound optimization." },
+      { name: "author", content: "Get Radio Pro" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "icon", href: "/favicon.png", type: "image/png" }],
+    links: [
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" },
+      {
+        rel: "stylesheet",
+        href: appCss,
+      },
+      { rel: "icon", href: "/favicon.png", type: "image/png" },
+    ],
   }),
+  shellComponent: RootShell,
   component: RootComponent,
   notFoundComponent: NotFoundComponent,
-  errorComponent: ErrorComponent,
 });
+
+function RootShell({ children }: { children: ReactNode }) {
+  return (
+    <html lang="en">
+      <head>
+        <HeadContent />
+      </head>
+      <body>
+        {children}
+        <Scripts />
+      </body>
+    </html>
+  );
+}
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
 
   return (
     <QueryClientProvider client={queryClient}>
-      <HeadContent />
-      <div className="flex min-h-screen flex-col bg-background">
-        <Header />
-        {/* No top padding: every page opens with a full-bleed PageHero that is
-            meant to run under the transparent fixed header (the hero carries its
-            own pt-32 to clear it). */}
-        <main className="flex-1">
-          {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-          <Outlet />
-        </main>
-        <Footer />
-      </div>
+      <SiteHeader />
+      <Outlet />
+      <SiteFooter />
     </QueryClientProvider>
   );
 }

@@ -1,0 +1,1 @@
+- Keep shared navigation, footer, conversion CTA, and legal-page framing in `src/components/site.tsx` so every public page stays consistent.
