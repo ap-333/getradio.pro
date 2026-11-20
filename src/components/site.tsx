@@ -7,8 +7,8 @@ import controlsImage from "@/assets/radio-pro-controls.jpg";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-export const PHONE_DISPLAY = "(877) 521-1270";
-export const PHONE_HREF = "tel:+18775211270";
+export const PHONE_DISPLAY = "(888) 710-5972";
+export const PHONE_HREF = "tel:+18887105972";
 
 const nav = [
   { to: "/", label: "Home" },
