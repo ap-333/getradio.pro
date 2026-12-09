@@ -39,7 +39,7 @@ function Index() {
         <div className="relative mx-auto w-full max-w-7xl px-5 pb-16 lg:px-8 lg:pb-20">
           <div className="max-w-3xl">
             <p className="label reveal">Satellite radio & car audio equipment</p>
-            <h1 className="mt-5 font-display text-6xl font-black uppercase leading-[0.88] text-foreground sm:text-8xl lg:text-8xl">Premium Audio.<br /><span className="text-primary">Precision Satellite Radio.</span></h1>
+            <h1 className="mt-5 font-display text-6xl font-black uppercase leading-[0.88] text-foreground sm:text-8xl lg:text-8xl">Premium Audio<br /><span className="text-primary">Precision Satellite Radio</span></h1>
             <p className="mt-6 max-w-xl text-base leading-7 text-foreground/80 sm:text-lg">Satellite radio tuner kits, touchscreen head units, speakers, and subwoofers, with setup and compatibility guidance for your vehicle.</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button asChild size="lg"><a href={PHONE_HREF}><Phone className="size-5" /> Call {PHONE_DISPLAY}</a></Button>
