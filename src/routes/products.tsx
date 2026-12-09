@@ -1,17 +1,18 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { seo } from "@/lib/seo";
 import { Check, Phone } from "lucide-react";
 
 import { FinalCta, PageHero, PHONE_DISPLAY, PHONE_HREF } from "@/components/site";
 import { Button } from "@/components/ui/button";
 import { products, type Product } from "@/data/products";
-import hero from "@/assets/radio-pro-controls.jpg";
+import hero from "@/assets/car-audio-controls-touchscreen-display.webp";
 
 export const Route = createFileRoute("/products")({
-  head: () => ({ meta: [
+  head: () => ({ ...seo("/products/", "Products"), meta: [
     { title: "Products | Get Radio Pro" },
-    { name: "description", content: "Explore Get Radio Pro's four featured car audio products: satellite radio tuner kit, smart head unit, component speakers and compact subwoofer. Call to purchase." },
+    { name: "description", content: "Explore Get Radio Pro's four featured products: satellite radio tuner kit, touchscreen head unit, component speakers and compact subwoofer. Call for compatibility guidance and to purchase." },
     { property: "og:title", content: "Get Radio Pro Products" },
-    { property: "og:description", content: "Four carefully chosen car audio products. Call us to purchase." },
+    { property: "og:description", content: "Four featured products with compatibility guidance. Call us to purchase." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
   ] }),
@@ -57,7 +58,7 @@ function ProductSection({ p, i }: { p: Product; i: number }) {
 function ProductsPage() {
   return (
     <main>
-      <PageHero eyebrow="Product catalogue" title="Four products. Chosen with care." body="Our best-fit car audio and satellite radio products, explained in detail. To purchase or ask a question, call us directly." image={hero} imageAlt="Premium in-car audio controls" />
+      <PageHero eyebrow="Product catalogue" title="Four products. Chosen with care." body="What each product does, what is included, and who it suits. To check compatibility, ask a question or purchase, call us directly." image={hero} imageAlt="Premium in-car audio controls" />
       <nav aria-label="Products" className="border-b border-border bg-card">
         <div className="mx-auto flex max-w-7xl flex-wrap gap-x-8 gap-y-2 px-5 py-4 text-sm font-semibold lg:px-8">
           {products.map((p) => <a key={p.id} href={`#${p.id}`} className="text-muted-foreground hover:text-primary">{p.name}</a>)}

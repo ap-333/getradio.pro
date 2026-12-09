@@ -10,6 +10,7 @@ import {
 import type { ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import { siteSchema } from "../lib/seo";
 import { SiteFooter, SiteHeader } from "../components/site";
 
 function NotFoundComponent() {
@@ -75,7 +76,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Get Radio Pro | Premium In-Car Satellite Radio & Audio" },
-      { name: "description", content: "Get Radio Pro offers professional satellite radio setup, car audio upgrades and sound optimization." },
+      { name: "description", content: "Get Radio Pro offers satellite radio tuner kits, touchscreen head units, speakers and subwoofers, with setup and compatibility guidance by phone." },
       { name: "author", content: "Get Radio Pro" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -91,12 +92,20 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", href: "/favicon.png", type: "image/png" },
     ],
     scripts: [
+      { type: "application/ld+json", children: siteSchema },
       { src: "https://www.googletagmanager.com/gtag/js?id=AW-18447746734", async: true },
       {
         children: `window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
-gtag('config', 'AW-18447746734');`,
+gtag('config', 'AW-18447746734');
+document.addEventListener('click', function (e) {
+  var a = e.target && e.target.closest ? e.target.closest('a[href^="tel:"]') : null;
+  if (a) { window.dataLayer.push({ event: 'phone_click' }); gtag('event', 'phone_click', { link_url: a.getAttribute('href') }); }
+});
+document.addEventListener('submit', function (e) {
+  if (e.target && e.target.tagName === 'FORM') { window.dataLayer.push({ event: 'form_submit' }); gtag('event', 'form_submit'); }
+});`,
       },
     ],
   }),

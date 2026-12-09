@@ -1,7 +1,7 @@
-import tuner from "@/assets/get-radio-pro-satellite-radio-tuner-kit.png";
-import headUnit from "@/assets/get-radio-pro-smart-touchscreen-head-unit.png";
-import speakers from "@/assets/get-radio-pro-premium-component-speaker-system.png";
-import subwoofer from "@/assets/get-radio-pro-compact-powered-subwoofer.png";
+import tuner from "@/assets/satellite-radio-tuner-kit.webp";
+import headUnit from "@/assets/touchscreen-car-head-unit.webp";
+import speakers from "@/assets/component-car-speaker-system.webp";
+import subwoofer from "@/assets/compact-powered-car-subwoofer.webp";
 
 export type Product = {
   id: string;
@@ -23,15 +23,15 @@ export const products: Product[] = [
   {
     id: "satellite-radio-tuner",
     name: "Satellite Radio Tuner Kit",
-    tagline: "Hundreds of channels, coast to coast",
-    short: "A complete plug-in tuner kit that brings satellite radio to a compatible vehicle or aftermarket stereo.",
-    highlight: "Commercial-free listening wherever the road goes",
+    tagline: "Satellite radio for long drives and daily commutes",
+    short: "A tuner and antenna kit that adds satellite radio to a compatible vehicle or stereo. Subscription required.",
+    highlight: "Wider listening choice wherever the road goes",
     image: tuner,
     imageAlt: "Satellite radio tuner kit with antenna",
-    intro: "Our flagship product: a ready-to-use satellite radio tuner kit for drivers who want more variety and fewer dead zones than traditional radio.",
+    intro: "Our flagship product: a ready-to-use satellite radio tuner kit for drivers who want more variety and steadier coverage than local radio on long drives.",
     description: "The tuner kit pairs a vehicle-ready receiver with an external antenna so you can enjoy music, talk, news and sports across long drives and city commutes alike. We help you confirm compatibility with your vehicle and stereo before you buy, so setup is simple and the result is what you expect.",
     features: ["Receiver and antenna included in the kit", "Works with compatible factory and aftermarket stereos", "Channel and program info shown on your display", "Subscription required for satellite content", "Setup and activation guidance from our team"],
-    benefits: ["Consistent listening across regions", "More variety than local radio", "Straightforward setup with expert support"],
+    benefits: ["Steadier listening across regions", "More variety than local radio", "Straightforward setup with expert support"],
     uses: ["Long-distance commuting and road trips", "Fleet and delivery vehicles", "Older vehicles without factory satellite radio"],
     highlights: ["Compatibility check before purchase", "Activation help included", "Direct phone support"],
   },
@@ -39,7 +39,7 @@ export const products: Product[] = [
     id: "smart-head-unit",
     name: "Smart Touchscreen Head Unit",
     tagline: "A modern dashboard for any drive",
-    short: "A modern in-dash receiver with a responsive touchscreen and smartphone integration.",
+    short: "A touchscreen in-dash receiver for calls, music, maps, and radio, with fit checked for your vehicle.",
     highlight: "Upgrade an older dash with current in-car tech",
     image: headUnit,
     imageAlt: "Smart touchscreen head unit",
@@ -54,7 +54,7 @@ export const products: Product[] = [
     id: "component-speakers",
     name: "Premium Component Speaker System",
     tagline: "Clearer vocals, balanced detail",
-    short: "Separate tweeters and woofers for noticeably clearer, better-balanced in-car sound.",
+    short: "Separate tweeters and woofers for clearer vocals and better-balanced sound than most factory speakers.",
     highlight: "Sharper vocals and cleaner detail",
     image: speakers,
     imageAlt: "Premium component speaker system with tweeters and crossovers",
@@ -69,7 +69,7 @@ export const products: Product[] = [
     id: "powered-subwoofer",
     name: "Compact Powered Subwoofer",
     tagline: "Bass you feel, without losing space",
-    short: "A space-saving powered subwoofer that adds depth and low-end punch to your cabin.",
+    short: "A built-in-amp subwoofer that adds low-end depth without taking over your trunk.",
     highlight: "Rich bass in a compact footprint",
     image: subwoofer,
     imageAlt: "Compact powered subwoofer",

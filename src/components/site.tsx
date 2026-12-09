@@ -2,8 +2,8 @@ import { Link } from "@tanstack/react-router";
 import { Menu, Phone, X } from "lucide-react";
 import type { ReactNode } from "react";
 
-import getRadioProLogo from "@/assets/get-radio-pro-logo.png";
-import controlsImage from "@/assets/radio-pro-controls.jpg";
+import getRadioProLogo from "@/assets/get-radio-pro-logo.webp";
+import controlsImage from "@/assets/car-audio-controls-touchscreen-display.webp";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -69,7 +69,7 @@ export function SiteFooter() {
       <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 md:grid-cols-[1.25fr_1fr_1fr] lg:px-8">
         <div>
           <div className="flex items-center gap-3 text-slate-900"><img src={getRadioProLogo} alt="Get Radio Pro" className="h-12 w-auto" /></div>
-          <p className="mt-4 max-w-md text-sm leading-6 text-slate-600">Practical car audio and satellite radio assistance, shaped around your vehicle and the way you listen.</p>
+          <p className="mt-4 max-w-md text-sm leading-6 text-slate-600">Satellite radio and car audio equipment, with practical setup and compatibility guidance for your vehicle.</p>
           <a href={PHONE_HREF} className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-primary"><Phone className="size-4" /> {PHONE_DISPLAY}</a>
         </div>
         <div>
@@ -111,9 +111,9 @@ export function FinalCta({ className }: { className?: string }) {
       <img src={controlsImage} alt="Premium in-car audio controls" loading="lazy" width={1920} height={1088} className="absolute inset-0 -z-20 h-full w-full object-cover" />
       <div className="absolute inset-0 -z-10 bg-cta-overlay" />
       <div className="mx-auto max-w-7xl px-5 py-24 lg:px-8 lg:py-32">
-        <p className="label">Precision sound for every mile</p>
-        <h2 className="mt-4 max-w-3xl font-display text-5xl font-black uppercase leading-none text-foreground sm:text-7xl">Ready for Premium Audio?</h2>
-        <p className="mt-5 max-w-xl text-lg leading-8 text-foreground/80">Tell Get Radio Pro what you drive and how you listen. We’ll help you find a clear next step for satellite radio and in-car sound.</p>
+        <p className="label">Equipment guidance, one call away</p>
+        <h2 className="mt-4 max-w-3xl font-display text-5xl font-black uppercase leading-none text-foreground sm:text-7xl">Ready to Upgrade Your Audio?</h2>
+        <p className="mt-5 max-w-xl text-lg leading-8 text-foreground/80">Tell Get Radio Pro what you drive and how you listen. Call for product information, compatibility guidance, and help choosing the right satellite radio or car audio equipment.</p>
         <Button asChild size="lg" className="mt-8"><a href={PHONE_HREF}><Phone className="size-5" /> Call Now — {PHONE_DISPLAY}</a></Button>
       </div>
     </section>
