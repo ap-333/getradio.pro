@@ -7,8 +7,8 @@ import controlsImage from "@/assets/car-audio-controls-touchscreen-display.webp"
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-export const PHONE_DISPLAY = "(888) 710-5972";
-export const PHONE_HREF = "tel:+18887105972";
+export const PHONE_DISPLAY = "(888) 710-5965";
+export const PHONE_HREF = "tel:+18887105965";
 
 const nav = [
   { to: "/", label: "Home" },

@@ -1,5 +1,5 @@
 export const SITE_URL = "https://getradio.pro";
-export const PHONE_E164 = "+18887105972";
+export const PHONE_E164 = "+18887105965";
 
 /** Canonical link + breadcrumb JSON-LD for a route. `path` must end with "/" (except home). */
 export function seo(path: string, name: string) {
