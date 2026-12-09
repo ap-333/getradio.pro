@@ -6,6 +6,7 @@ import listening from "@/assets/radio-pro-listening.jpg";
 import speakers from "@/assets/radio-pro-speakers.jpg";
 import controls from "@/assets/radio-pro-controls.jpg";
 import { FinalCta, PHONE_DISPLAY, PHONE_HREF } from "@/components/site";
+import { products } from "@/data/products";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/")({
@@ -58,6 +59,18 @@ function Index() {
       <section className="border-y border-border bg-card py-24">
         <div className="mx-auto max-w-7xl px-5 lg:px-8"><div className="grid gap-8 lg:grid-cols-[.65fr_1.35fr]"><div><p className="label">Services</p><h2 className="section-title">Audio help,<br />tuned to you.</h2><Button asChild variant="outline" className="mt-8"><Link to="/services">View all services <ArrowRight className="size-4" /></Link></Button></div>
           <div className="divide-y divide-border border-y border-border">{services.map(([n, title, body]) => <div key={n} className="group grid gap-3 py-6 sm:grid-cols-[3rem_12rem_1fr] sm:items-center"><span className="text-xs font-bold text-primary">{n}</span><h3 className="font-display text-2xl font-bold uppercase group-hover:text-primary">{title}</h3><p className="text-sm leading-6 text-muted-foreground">{body}</p></div>)}</div></div>
+        </div>
+      </section>
+
+      <section className="bg-surface py-24">
+        <div className="mx-auto max-w-7xl px-5 lg:px-8">
+          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between"><div><p className="label">Product showcase</p><h2 className="section-title">Our best four.</h2><p className="section-copy">A focused selection of car audio and satellite radio products. Call us to purchase.</p></div>
+            <Button asChild variant="outline" size="lg"><Link to="/products">Explore Our Products <ArrowRight className="size-4" /></Link></Button></div>
+          <div className="mt-12 grid gap-6 lg:grid-cols-2">{products.map((p) => <article key={p.id} className="group flex flex-col border border-border bg-background">
+            <div className="aspect-[16/9] overflow-hidden"><img src={p.image} alt={p.imageAlt} loading="lazy" width={1600} height={900} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" /></div>
+            <div className="flex flex-1 flex-col p-6 sm:p-8"><p className="label">{p.highlight}</p><h3 className="mt-3 font-display text-3xl font-black uppercase">{p.name}</h3><p className="mt-3 flex-1 text-sm leading-6 text-muted-foreground">{p.short}</p>
+              <Button asChild className="mt-6 w-fit"><a href={PHONE_HREF}><Phone className="size-4" /> Call Now</a></Button></div>
+          </article>)}</div>
         </div>
       </section>
 

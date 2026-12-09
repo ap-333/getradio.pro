@@ -13,6 +13,7 @@ export const PHONE_HREF = "tel:+18887105972";
 const nav = [
   { to: "/", label: "Home" },
   { to: "/services", label: "Services" },
+  { to: "/products", label: "Products" },
   { to: "/about", label: "About" },
   { to: "/contact", label: "Contact" },
 ] as const;
