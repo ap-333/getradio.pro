@@ -28,8 +28,21 @@ function Index() {
     ["02", "Audio Upgrades", "Speaker, subwoofer, and head unit upgrades matched to your vehicle and listening goals."],
     ["03", "Speaker & Sound", "Component speakers and powered subwoofers for clearer vocals, balance, and fuller bass."],
     ["04", "Radio & Infotainment", "Touchscreen head units and in-dash controls explained, with compatibility checked first."],
-    ["05", "Troubleshooting", "Help with weak signal, dropouts, or connection issues, from antenna to wiring and settings."],
-    ["06", "Personalized Solutions", "Equipment recommendations shaped around your vehicle, stereo, and how you listen."],
+    ["05", "New Vehicle Setup", "Add a new vehicle to your satellite radio setup, with antenna, tuner, and activation help."],
+    ["06", "Troubleshooting", "Help with weak signal, dropouts, or connection issues, from antenna to wiring and settings."],
+    ["07", "Personalized Solutions", "Equipment recommendations shaped around your vehicle, stereo, and how you listen."],
+  ];
+  const setupSteps = [
+    ["Tell us your vehicle", "Share the make, model, year, and current stereo so we can confirm what fits."],
+    ["Find your Radio ID", "Have your satellite radio's Radio ID or your vehicle's VIN ready. We show you where to find it."],
+    ["Install the tuner & antenna", "We guide you through tuner connection and antenna placement for the best reception."],
+    ["Activate & tune in", "We walk you through activation and tuning so you are listening in minutes."],
+  ];
+  const vehicleHelp = [
+    ["Add a new vehicle", "Set up satellite radio in a car, truck, or SUV you have just bought."],
+    ["Move your tuner kit", "Take your tuner and antenna from your old vehicle and set them up in the new one."],
+    ["Confirm compatibility", "We check your new vehicle's stereo and dash before you spend a dollar."],
+    ["Keep the sound you love", "Pair the move with a head unit or speaker upgrade if you want one."],
   ];
   return (
     <main>
@@ -60,6 +73,21 @@ function Index() {
       <section className="border-y border-border bg-card py-24">
         <div className="mx-auto max-w-7xl px-5 lg:px-8"><div className="grid gap-8 lg:grid-cols-[.65fr_1.35fr]"><div><p className="label">Services</p><h2 className="section-title">Audio help,<br />tuned to you.</h2><Button asChild variant="outline" className="mt-8"><Link to="/services">View all services <ArrowRight className="size-4" /></Link></Button></div>
           <div className="divide-y divide-border border-y border-border">{services.map(([n, title, body]) => <div key={n} className="group grid gap-3 py-6 sm:grid-cols-[3rem_12rem_1fr] sm:items-center"><span className="text-xs font-bold text-primary">{n}</span><h3 className="font-display text-2xl font-bold uppercase group-hover:text-primary">{title}</h3><p className="text-sm leading-6 text-muted-foreground">{body}</p></div>)}</div></div>
+        </div>
+      </section>
+
+      <section id="setup" className="bg-surface py-24">
+        <div className="mx-auto max-w-7xl px-5 lg:px-8">
+          <p className="label">Satellite radio setup</p><h2 className="section-title">From box to broadcast in four steps.</h2><p className="section-copy">Whether it is your first satellite radio or your fifth vehicle, we keep setup simple and talk you through every step.</p>
+          <ol className="mt-12 grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-4">{setupSteps.map(([t, b], i) => <li key={t} className="bg-background p-7"><span className="text-xs font-bold text-primary">0{i + 1}</span><h3 className="mt-5 font-display text-2xl font-bold uppercase">{t}</h3><p className="mt-3 text-sm leading-6 text-muted-foreground">{b}</p></li>)}</ol>
+        </div>
+      </section>
+
+      <section id="new-vehicle" className="theme-dark border-y border-border bg-card py-24">
+        <div className="mx-auto grid max-w-7xl gap-12 px-5 lg:grid-cols-[.9fr_1.1fr] lg:items-center lg:px-8">
+          <div><p className="label">Got a new car?</p><h2 className="section-title">Add your new vehicle to the radio you love.</h2><p className="section-copy">Switching vehicles should not mean losing your stations. Call us with your Radio ID or VIN and we will help you set up satellite radio in your new ride. Subscription and account changes are handled with your satellite radio provider.</p>
+            <div className="mt-8 flex flex-wrap gap-3"><Button asChild size="lg"><a href={PHONE_HREF}><Phone className="size-5" /> Call {PHONE_DISPLAY}</a></Button><Button asChild size="lg" variant="outline"><Link to="/contact">Send an enquiry</Link></Button></div></div>
+          <div className="grid gap-px bg-border sm:grid-cols-2">{vehicleHelp.map(([t, b]) => <div key={t} className="bg-card p-7"><h3 className="font-display text-xl font-bold uppercase text-primary">{t}</h3><p className="mt-3 text-sm leading-6 text-foreground/75">{b}</p></div>)}</div>
         </div>
       </section>
 
