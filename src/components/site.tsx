@@ -12,9 +12,9 @@ export const PHONE_HREF = "tel:+18887105965";
 
 const nav = [
   { to: "/", label: "Home" },
-  { to: "/services", label: "Services" },
-  { to: "/products", label: "Products" },
   { to: "/about", label: "About" },
+  { to: "/products", label: "Our Products" },
+  { to: "/troubleshoot", label: "Troubleshoot" },
   { to: "/contact", label: "Contact" },
 ] as const;
 
@@ -81,11 +81,11 @@ export function SiteFooter() {
         <div>
           <p className="label !text-slate-900">Policies</p>
           <div className="mt-4 grid gap-2 text-sm text-slate-600">
-            <Link to="/privacy-policy">Privacy Policy</Link><Link to="/terms">Terms & Conditions</Link><Link to="/refund-policy">Refund Policy</Link><Link to="/disclaimer">Disclaimer</Link><Link to="/cookie-policy">Cookie Policy</Link>
+            <Link to="/privacy-policy">Privacy Policy</Link><Link to="/terms">Terms & Conditions</Link><Link to="/disclaimer">Disclaimer</Link>
           </div>
         </div>
       </div>
-      <div className="border-t border-slate-200 px-5 py-5 text-center text-xs text-slate-600">© {new Date().getFullYear()} Get Radio Pro. All rights reserved.</div>
+      <div className="border-t border-slate-200 px-5 py-5 text-center text-xs text-slate-600">Get Radio Pro provides independent product guidance and vehicle audio assistance.</div>
     </footer>
   );
 }
